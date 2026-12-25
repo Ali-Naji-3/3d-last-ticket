@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Ticket</title>
+<meta name="description" content="Two people tap Buy on the last ticket. Follow one request through a radio mast, an ocean and a database in 3D, then run the sale yourself.">
+<meta property="og:title" content="The Last Ticket">
+<meta property="og:description" content="Two people tap Buy on the last ticket. Follow the 128 milliseconds that decide who gets it, in 3D.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2a0713">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#control">Skip to the control room</a>
+<div class="stage"><canvas id="view" aria-hidden="true"></canvas><div id="veil"></div></div>
+<p id="loading" role="status">Building the set…</p>
+
+<header>
+  <a class="brand" href="#top">The Last Ticket</a>
+  <nav aria-label="Sections"><a href="#control">Control room</a><a href="#yours">Your round trip</a><a href="#inside">How it’s built</a></nav>
+</header>
+
+<main id="top">
+  <section data-ch="tap" style="--h:150vh"><div class="cap hero">
+    <h1>Two people tap Buy on the last ticket</h1>
+    <p>You are one of them. The answer comes back in 128 milliseconds, by way of a radio mast, an ocean and one very strict database.</p>
+    <p class="go"><button type="button" class="btn" id="play">Buy the ticket</button><a class="btn line" href="#control">Go to the control room</a></p>
+  </div></section>
+
+  <section data-ch="radio" style="--h:230vh"><div class="cap">
+    <h2>Your tap leaves as radio</h2>
+    <p>The app packs your request into a few hundred bytes, encrypts it and sends it to the nearest mast. The other buyer’s phone does the same at the same moment.</p>
+    <p class="who"><span class="you">Yours</span><span class="them">Theirs</span></p>
+  </div></section>
+
+  <section data-ch="ocean" style="--h:320vh"><div class="cap">
+    <h2>6,000 km through a strand of glass</h2>
+    <p>It is nine in the evening where you tapped and three in the afternoon where the server stands. Between them, a cable lies on the seabed.</p>
+    <p>Light needs 30 milliseconds to cross it. Clever code can’t make that faster, so good systems make the trip as few times as they can.</p>
+  </div></section>
+
+  <section data-ch="desk" style="--h:230vh"><div class="cap">
+    <h2>Eight machines, one front desk</h2>
+    <p>On shore, a load balancer takes your request. It knows which machines are healthy and how busy each one is, and it hands you to number 5.</p>
+    <p>The other buyer goes to number 2. Neither machine knows about the other, and that is about to matter.</p>
+  </div></section>
+
+  <section data-ch="checks" style="--h:250vh"><div class="cap">
+    <h2>Three questions before anyone touches the seat</h2>
+    <p>Are you signed in? Is that the real price? Have we already seen this exact request?</p>
+    <p>The third one is why a nervous double tap doesn’t charge you twice.</p>
+  </div></section>
+
+  <section data-ch="seat" style="--h:330vh"><div class="cap">
+    <h2>Now both requests want seat K14</h2>
+    <p>Two machines look at the same seat and both see it free. If nothing stops them, both will sell it.</p>
+    <p>So the database locks it. The first request in gets the seat. The second waits, looks again and finds it taken. You were a fraction of a millisecond ahead.</p>
+  </div></section>
+
+  <section data-ch="back" style="--h:280vh"><div class="cap">
+    <h2>Saved, and all the way home</h2>
+    <p>The answer crosses the same ocean back to your phone. Of the 128 milliseconds, only 16 went on checking and deciding. Nearly all the rest was distance.</p>
+  </div></section>
+
+  <section data-ch="control" id="control"><div class="cap room">
+    <h2>Now you run the sale</h2>
+    <p>200 seats, all on sale at once. Cut the power to a machine mid-sale, or take the lock away.</p>
+    <label class="field" for="buyers"><span>People pressing Buy <output id="buyersOut" for="buyers">1,500</output></span>
+      <input type="range" id="buyers" min="200" max="8000" step="100" value="1500"></label>
+    <fieldset><legend>Machines running</legend><div id="servers"></div></fieldset>
+    <label class="switch" for="lock"><input type="checkbox" id="lock" role="switch" checked><span>Lock each seat while it’s being bought</span></label>
+    <button type="button" class="btn" id="start">Open the sale</button>
+    <dl id="stats">
+      <div><dt>Seats sold</dt><dd id="sold">0</dd></div>
+      <div><dt>Sold twice</dt><dd id="double">0</dd></div>
+      <div><dt>Gave up waiting</dt><dd id="gaveUp">0</dd></div>
+      <div><dt>95% waited less than</dt><dd id="wait">0 s</dd></div>
+    </dl>
+    <canvas id="map" width="800" height="100" role="img" aria-label="Map of the 200 seats"></canvas>
+    <p id="verdict" aria-live="polite">Open the sale to see who gets in.</p>
+  </div></section>
+</main>
+
+<div id="hud">
+  <button type="button" id="toggle" aria-label="Play the film"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p" d="M5 3l12 7-12 7z"/><path class="s" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+  <div id="legs" aria-hidden="true"></div>
+  <p><b id="ms">0</b> ms <span id="place">Phone</span></p>
+</div>
+
+<div class="after">
+  <section id="yours" class="gold"><div class="in split">
+    <div>
+      <h2>Your own round trip</h2>
+      <p>The film uses typical figures. This button sends real requests from your device to the server that delivered this page, and times them.</p>
+      <button type="button" class="btn ink" id="measure">Measure mine</button>
+      <p id="pingText" role="status"></p>
+    </div>
+    <div id="bars">
+      <div><span>The film, across an ocean</span><i id="filmBar" style="--w:100%"><b>128 ms</b></i></div>
+      <div><span>You, to the nearest server</span><i id="pingBar" style="--w:0%"><b id="pingMs">Not measured yet</b></i></div>
+    </div>
+  </div></section>
+
+  <section id="shows" class="wine"><div class="in">
+    <h2>The engineering behind the story</h2>
+    <div class="grid" id="points">
+      <article><h3>Race conditions you can watch</h3><p>Turn the lock off in the control room and seats sell twice. The double sales aren’t scripted. They come from two workers reading the same open seat before either one writes.</p></article>
+      <article><h3>Failure as a normal event</h3><p>Cut the power to a machine and its unfinished requests go back to the front of the line. A test checks that every buyer still gets exactly one answer.</p></article>
+      <article><h3>Speed as a budget</h3><p>Every millisecond on the clock belongs to a named part of the trip. The budget lives in one file, and a test makes sure it adds up to the figure in the story.</p></article>
+      <article><h3>Clear to people who don’t code</h3><p>The film explains locking, load balancing and safe retries without using a single diagram.</p></article>
+    </div>
+  </div></section>
+
+  <section id="inside" class="dark"><div class="in split">
+    <div>
+      <h2>How it’s built</h2>
+      <p>The sets are made of code. There are no 3D files and no photos, so the city, the seabed, the machines and the theatre are all drawn when the page loads.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Language</dt><dd>TypeScript, strict mode</dd></div>
+      <div><dt>3D</dt><dd>three.js with hand-written models, sky and light shaders</dd></div>
+      <div><dt>Framework</dt><dd>None. Plain modules, bundled with Vite</dd></div>
+      <div><dt>Sale simulation</dt><dd>Pure logic with a seed, kept apart from the graphics and unit tested</dd></div>
+      <div><dt>Slow devices</dt><dd>Lowers resolution, then glow, when frames run late</dd></div>
+      <div><dt>Reduced motion</dt><dd>Respects the system setting and never plays on its own</dd></div>
+    </dl>
+  </div></section>
+
+  <footer class="dark"><div class="in"><div id="owner"></div><p>The timings are typical figures for a connection that is already open. The show, the seat and the buyers are made up.</p></div></footer>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
