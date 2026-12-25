@@ -2,6 +2,8 @@
 
 Two people tap Buy on the last ticket in the same moment. This is a 3D film about the 128 milliseconds that decide who gets it: from the phone to a radio mast, under an ocean, through a data centre and into the database, then all the way home. At the end you run the sale yourself, and you can break it.
 
+**[Watch it live](https://3d-last-ticket.vercel.app)**
+
 ![Two phones over a city at dusk, both showing the last ticket](docs/phone.jpg)
 
 | Under the ocean | The lock |
